@@ -317,6 +317,8 @@ func (c *Client) do(ctx context.Context, method, path string, query url.Values, 
 		return fmt.Errorf("create request: %w", err)
 	}
 	request.Header.Set("Accept", "application/json")
+	// The member API rejects Go's default User-Agent.
+	request.Header.Set("User-Agent", "thirdspace-cli")
 	request.Header.Set("x-app-platform", appPlatform)
 	request.Header.Set("x-app-version", c.appVersion)
 	if body != nil {

@@ -25,6 +25,9 @@ func TestLoginRequest(t *testing.T) {
 		if got := request.Header.Get("x-app-version"); got != AppVersion {
 			t.Errorf("x-app-version = %q", got)
 		}
+		if got := request.UserAgent(); got != "thirdspace-cli" {
+			t.Errorf("User-Agent = %q", got)
+		}
 		var body map[string]string
 		if err := json.NewDecoder(request.Body).Decode(&body); err != nil {
 			t.Error(err)
